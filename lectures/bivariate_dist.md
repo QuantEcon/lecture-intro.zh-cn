@@ -69,7 +69,7 @@ np.set_printoptions(legacy='1.25')   # print scalars as plain numbers
 ---
 mystnb:
   figure:
-    caption: House price against floor area
+    caption: 房价与建筑面积
     name: fig:bivariate-ames-scatter
 tags: [hide-input]
 ---
@@ -139,7 +139,7 @@ joint
 ---
 mystnb:
   figure:
-    caption: Heatmap of the joint distribution
+    caption: 联合分布的热力图
     name: fig:bivariate-joint-heatmap
 ---
 fig, ax = plt.subplots()
@@ -183,7 +183,7 @@ p_X, p_Y
 ---
 mystnb:
   figure:
-    caption: The two marginal distributions
+    caption: 两个边缘分布
     name: fig:bivariate-discrete-marginals
 ---
 fig, axes = plt.subplots(1, 2, figsize=(9, 4))
@@ -251,7 +251,7 @@ def bivariate_normal(μ_x, μ_y, σ_x, σ_y, ρ):
 ---
 mystnb:
   figure:
-    caption: The bivariate normal density surface
+    caption: 二元正态密度曲面
     name: fig:bivariate-normal-surface
 ---
 x_grid = np.linspace(-3, 3, 100)
@@ -280,7 +280,7 @@ plt.show()
 ---
 mystnb:
   figure:
-    caption: Bivariate normal contours by correlation
+    caption: 不同相关系数下的二元正态等高线
     name: fig:bivariate-normal-contours
 ---
 fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharex=True, sharey=True)
@@ -314,7 +314,7 @@ $$
 ---
 mystnb:
   figure:
-    caption: Marginal densities of the bivariate normal
+    caption: 二元正态分布的边缘密度
     name: fig:bivariate-normal-marginals
 ---
 μ_x, σ_x = 0, 1
@@ -361,7 +361,7 @@ independent_table
 ---
 mystnb:
   figure:
-    caption: Actual joint versus independent joint
+    caption: 实际联合分布与独立情形下的联合分布
     name: fig:bivariate-independence-heatmap
 ---
 fig, axes = plt.subplots(1, 2, figsize=(9, 4))
@@ -444,7 +444,7 @@ np.corrcoef(X, Y)[0, 1]
 ---
 mystnb:
   figure:
-    caption: Two independent normal variables
+    caption: 两个独立的正态变量
     name: fig:bivariate-independent
 ---
 rng = np.random.default_rng(1234)
@@ -464,7 +464,7 @@ plt.show()
 
 ### 共同的构建部分
 
-第二种，也是非常常见的机制是：$Y$ 的一部分*来自* $X$ 的构造。
+第二种，也是非常常见的机制是：$Y$ 部分地*由* $X$ 构建而成。
 
 例如，假设
 
@@ -496,7 +496,7 @@ $$
 ---
 mystnb:
   figure:
-    caption: Correlation strength as noise grows
+    caption: 噪声增大时的相关强度
     name: fig:bivariate-signal-noise
 ---
 a = 1.0
@@ -546,7 +546,7 @@ plt.show()
 ---
 mystnb:
   figure:
-    caption: Simulated draws from a bivariate normal
+    caption: 二元正态分布的模拟抽样
     name: fig:bivariate-normal-sample
 ---
 u = bivariate_normal(0, 0, 1, 1, 0.7)
@@ -582,7 +582,7 @@ $$
 ---
 mystnb:
   figure:
-    caption: Normal marginals, but not jointly normal
+    caption: 边缘分布为正态，但并非联合正态
     name: fig:bivariate-not-normal
 ---
 N = 2000
@@ -604,7 +604,7 @@ scipy.stats.skew(y), scipy.stats.kurtosis(y)
 
 两者都接近于零，这正符合正态边缘分布应有的特征。
 
-然而，$(X,Y)$ 的联合分布看起来一点也不像我们上面看到的椭圆形点云——它集中在两条交叉的直线上，在上方中间面板中清晰可见。
+然而，$(X,Y)$ 的联合分布看起来一点也不像我们上面看到的椭圆形点云——它集中在两条交叉的直线上，在上图的中央面板中清晰可见。
 
 我们在上面提到过，对于真正的二元正态分布而言，*任何*线性组合 $aX+bY$ 都是正态的。
 
@@ -614,7 +614,7 @@ scipy.stats.skew(y), scipy.stats.kurtosis(y)
 ---
 mystnb:
   figure:
-    caption: Sum of the two variables
+    caption: 两个变量之和
     name: fig:bivariate-sum-not-normal
 ---
 s = x + y
@@ -648,7 +648,7 @@ plt.show()
 ---
 mystnb:
   figure:
-    caption: Joint and marginal distributions
+    caption: 联合分布与边缘分布
     name: fig:bivariate-jointplot
 tags: [hide-input]
 ---
@@ -681,7 +681,7 @@ np.corrcoef(log_area, log_price)[0, 1]
 ---
 mystnb:
   figure:
-    caption: Log price against log area
+    caption: 对数价格与对数建筑面积
     name: fig:bivariate-log-scatter
 tags: [hide-input]
 ---
@@ -719,7 +719,7 @@ fitted, (μ_x, μ_y, σ_x, σ_y, ρ) = fit_bivariate_normal(log_area, log_price)
 ---
 mystnb:
   figure:
-    caption: Fitted bivariate normal density
+    caption: 拟合出的二元正态密度
     name: fig:bivariate-fit
 ---
 x_grid = np.linspace(log_area.min(), log_area.max(), 100)
@@ -757,7 +757,7 @@ $$
 ---
 mystnb:
   figure:
-    caption: The conditional mean line
+    caption: 条件均值直线
     name: fig:bivariate-conditional-mean
 ---
 slope = ρ * σ_y / σ_x
