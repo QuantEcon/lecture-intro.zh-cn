@@ -44,12 +44,19 @@ jobs:
     concurrency:
       group: rebase-translations
       cancel-in-progress: false
+      # Keep every run that is waiting (up to 100). Without this only one can wait,
+      # so a third merge cancels the run still waiting for the second
+      # (QuantEcon/action-translation#280).
+      queue: max
 
     steps:
       - name: Rebase open translation PRs
         uses: QuantEcon/action-translation@v0
         with:
           mode: rebase
+          # This edition's English repository. A pull request whose metadata names
+          # another one is not rebuilt (QuantEcon/action-translation#495).
+          source-repo: 'QuantEcon/lecture-python-intro'
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           # PAT rather than the default GITHUB_TOKEN, deliberately: commits pushed
           # with GITHUB_TOKEN trigger no workflows (GitHub's recursion guard), so a
